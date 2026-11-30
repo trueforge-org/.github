@@ -34,9 +34,6 @@ jobs:
   shared-config:
     name: Sync Shared Config
     # Daily or on demand. The .github repository is the source, so it has nothing to copy.
-    if: >-
-      github.repository != 'trueforge-org/.github' &&
-      (github.event_name == 'workflow_dispatch' || github.event.schedule == '30 0 * * *')
     runs-on: ubuntu-latest
     concurrency:
       group: sync-shared-config
@@ -58,7 +55,7 @@ jobs:
       - name: Copy shared config
         run: |
           mkdir -p .claude
-          for path in CLAUDE.md .claude/agents .claude/skills .devcontainer; do
+          for path in CLAUDE.md .claude/agents .claude/skills .devcontainer global-ci/schedule-sync-labels.yaml; do
             cp -aT ".shared-config/${path}" "${path}"
           done
           rm -rf .shared-config
@@ -67,8 +64,8 @@ jobs:
         run: |
           git config user.name "TrueCharts-Bot"
           git config user.email "bot@truecharts.org"
-          git add -- CLAUDE.md .claude/agents .claude/skills .devcontainer
+          git add -- CLAUDE.md .claude/agents .claude/skills .devcontainer global-ci/schedule-sync-labels.yaml
           git diff --cached --quiet && exit 0
-          git commit -sm "chore(ci): sync shared Claude and devcontainer config"
+          git commit -sm "chore(ci): sync shared Claude, devcontainer, and workflow config"
           git pull --rebase
           git push

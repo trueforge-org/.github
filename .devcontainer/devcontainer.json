@@ -2,9 +2,12 @@
   "$schema": "https://raw.githubusercontent.com/devcontainers/spec/main/schemas/devContainer.schema.json",
   "name": "TrueForge",
   "image": "oci.trueforge.org/containerforge/devcontainer:4.1.1@sha256:50cf5dd1e499973c32326d24f38ef09252eb7c4a7875b83a88e544acaf60bcc8",
-  "initializeCommand": "mkdir -p ${localEnv:HOME}${localEnv:USERPROFILE}/.claude && mkdir -p ${localEnv:HOME}${localEnv:USERPROFILE}/.config/gh && mkdir -p ${localEnv:HOME}${localEnv:USERPROFILE}/.ssh && touch ${localEnv:HOME}${localEnv:USERPROFILE}/.ssh/known_hosts && bash ${localWorkspaceFolder}/.devcontainer/init-ssh-keys.sh ${localEnv:HOME}${localEnv:USERPROFILE}/.ssh",
+  "initializeCommand": "mkdir -p ${localEnv:HOME}${localEnv:USERPROFILE}/.claude && mkdir -p ${localEnv:HOME}${localEnv:USERPROFILE}/.config/gh && mkdir -p ${localEnv:HOME}${localEnv:USERPROFILE}/.ssh && touch ${localEnv:HOME}${localEnv:USERPROFILE}/.ssh/known_hosts && touch ${localWorkspaceFolder}/.devcontainer/devcontainer.env && bash ${localWorkspaceFolder}/.devcontainer/init-ssh-keys.sh ${localEnv:HOME}${localEnv:USERPROFILE}/.ssh && bash ${localWorkspaceFolder}/.devcontainer/init-known-hosts.sh ${localEnv:HOME}${localEnv:USERPROFILE}/.ssh ${localWorkspaceFolder}/.devcontainer/devcontainer.env",
   "postCreateCommand": "if [ -f package.json ]; then npm install; fi",
   "postStartCommand": "git config --global --add safe.directory ${containerWorkspaceFolder}",
+  "runArgs": [
+    "--env-file=${localWorkspaceFolder}/.devcontainer/devcontainer.env"
+  ],
   "mounts": [
     "source=/var/run/docker.sock,target=/var/run/docker.sock,type=bind",
     "source=${localEnv:HOME}${localEnv:USERPROFILE}/.claude,target=/config/.claude,type=bind,consistency=cached",

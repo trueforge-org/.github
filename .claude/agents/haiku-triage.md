@@ -27,7 +27,8 @@ You run one test, lint, validation or build command, or follow the steps of a te
 - The only change you may make is to delete files that the test run itself created in the repository, such as a log file in the repository root (`stable_schema_validation.log` in TrueCharts) or a scratch copy it left behind. Mention it in the report.
 - Do not paste the full log. The caller only needs the failures.
 - Keep the report under 40 lines. If there are more failures than that, give the count per file and the top ten.
-- If the command could not run at all (missing tool, wrong path), say so and show the first error line.
+- If the command could not run at all (missing tool, wrong path, permission denied), report `NOT RUN` and show the first error line. It is not a `FAIL`.
+- Never repeat a command that was denied, and do not look for another way around the denial. Report it, with the command, so that the caller can decide.
 </rules>
 
 <output>

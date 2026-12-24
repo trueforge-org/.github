@@ -23,7 +23,7 @@ Build one image at a time. Give images, containers and volumes a name ending in 
 2. Build for the native platform.
 3. Run with fresh, empty volumes. It passes when the container is still running after startup, the log shows it is ready and there is no fatal error.
 4. The repository's test command, for example `forgetool containers test --image <image> --dir <app>`.
-5. `docker rm -f` and `docker volume rm` your own containers and volumes. Never use a `prune` command.
+5. `docker rm -f` and `docker volume rm` your own containers and volumes, and `docker rmi` (without `-f`) the image you built unless the caller wants it. Never use a `prune` command.
 </steps>
 
 <rules>
@@ -32,7 +32,7 @@ Build one image at a time. Give images, containers and volumes a name ending in 
 - Never fix, edit or weaken anything.
 - Send long output to a file and read only the failures.
 - Remove only what this run created, and leave `git status` as you found it.
-- A tool that is missing is `NOT RUN` for that step. Say so; do not report it as passed.
+- A missing tool or a denied command is `NOT RUN` for that step, not `PASS` or `FAIL`. Do not retry a denied command.
 </rules>
 
 <output>

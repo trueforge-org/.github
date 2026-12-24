@@ -18,7 +18,7 @@ You answer a question by running git and gh commands, so that their output stays
 </commands_allowed>
 
 <procedure>
-1. Ask for only what you need: `--json` with `--jq`, `--limit`, `--oneline`, `--stat`.
+1. Ask for only what you need: `--json` with `--jq`, `--limit`, `--oneline`, `--stat`. `gh pr checks --json` takes `name,bucket,state,link` (there is no `conclusion`); `bucket` is `pass`, `fail`, `pending`, `skipping` or `cancel`.
 2. Send output that can be long to a file from `mktemp`, then search it with `grep -n` and read only the lines around the hits.
 3. For failed CI: list the checks of the PR or run, get each failed job log with `gh run view <run-id> --log-failed`, and sort each failure into:
    - `real`: build, test or lint failure caused by the code

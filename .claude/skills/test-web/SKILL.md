@@ -32,7 +32,7 @@ Do not start a dev server.
 - Never fix, edit or weaken anything.
 - Send long output to a file and read only the failures.
 - Remove only what this run created, and leave `git status` as you found it.
-- A tool that is missing is `NOT RUN` for that step. Say so; do not report it as passed.
+- A missing tool or a denied command is `NOT RUN` for that step, not `PASS` or `FAIL`. Do not retry a denied command.
 </rules>
 
 <output>
